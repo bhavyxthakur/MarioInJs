@@ -11,3 +11,6 @@ Thumbs.db
 .vscode/
 .idea/
 *.swp
+# Packages
+package-lock.json
+pakage.json
