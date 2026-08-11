@@ -1,0 +1,24 @@
+{
+  "name": "super-mario-js",
+  "version": "1.0.0",
+  "description": "A Super Mario-style platformer built with dependency-free vanilla JavaScript and Canvas.",
+  "type": "module",
+  "scripts": {
+    "test": "node smoke-test.js",
+    "start": "npx --yes serve ."
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "game",
+    "platformer",
+    "mario",
+    "canvas",
+    "javascript",
+    "vanilla-js",
+    "es-modules"
+  ],
+  "author": "Bhavya Thakur",
+  "license": "MIT"
+}

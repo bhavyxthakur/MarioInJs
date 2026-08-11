@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="description" content="Super Mario JS — a dependency-free Mario-style platformer built with vanilla JavaScript and Canvas." />
+<meta name="theme-color" content="#0b0b1a" />
+<title>Super Mario JS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div id="game-wrap">
+  <canvas id="game" width="960" height="540"></canvas>
+  <div id="scanlines"></div>
+  <div id="vignette"></div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div class="hud-left">
+      <span class="hud-item">SCORE <b id="hud-score">0</b></span>
+      <span class="hud-item">COINS <b id="hud-coins">0</b></span>
+    </div>
+    <div class="hud-center"><b id="hud-level"></b></div>
+    <div class="hud-right">
+      <span class="hud-item hint">P = PAUSE</span>
+      <button id="hud-pause" title="Pause">II</button>
+    </div>
+  </div>
+
+  <!-- Main menu -->
+  <div id="menu-screen" class="screen">
+    <h1 class="logo">SUPER<br />MARIO</h1>
+    <p class="logo-sub">★ JS EDITION by BHAVYA ★</p>
+    <div class="menu-btns">
+      <button id="btn-play" class="pixel-btn big">▶&nbsp; PLAY</button>
+      <button id="btn-select" class="pixel-btn green big">SELECT LEVEL</button>
+    </div>
+    <p class="help">← → / A D — MOVE &nbsp;·&nbsp; SPACE — JUMP &nbsp;·&nbsp; P — PAUSE</p>
+    <p class="credit"></p>
+  </div>
+
+  <!-- Level select -->
+  <div id="select-screen" class="screen hidden">
+    <h2 class="screen-title">SELECT LEVEL</h2>
+    <div id="level-cards"></div>
+    <button id="btn-back-select" class="pixel-btn gray">◀ BACK</button>
+  </div>
+
+  <!-- Pause -->
+  <div id="pause-screen" class="screen hidden">
+    <h2 class="screen-title">PAUSED</h2>
+    <p class="screen-sub">Want break from the ads?</p>
+    <div class="menu-btns">
+      <button id="btn-resume" class="pixel-btn green">▶ RESUME</button>
+      <button id="btn-quit-pause" class="pixel-btn gray">MENU?</button>
+    </div>
+  </div>
+
+  <!-- Game over -->
+  <div id="over-screen" class="screen hidden">
+    <h2 class="screen-title title-red">GAME OVER</h2>
+    <p class="screen-sub sub-red">💀 You died!</p>
+    <p class="screen-sub">SCORE&nbsp;&nbsp;<b class="score-big" id="over-score">0</b></p>
+    <div class="menu-btns">
+      <button id="btn-retry" class="pixel-btn">↻ TRY AGAIN LOSER</button>
+      <button id="btn-menu-over" class="pixel-btn gray">MENU</button>
+    </div>
+  </div>
+
+  <!-- Level clear -->
+  <div id="clear-screen" class="screen hidden">
+    <h2 class="screen-title title-xl">LEVEL CLEAR!</h2>
+    <p class="screen-sub">I guess you did fine..</p>
+    <p class="screen-sub">SCORE&nbsp;&nbsp;<b class="score-big" id="clear-score">0</b></p>
+    <div class="menu-btns">
+      <button id="btn-next" class="pixel-btn green">▶ NEXT LEVEL</button>
+      <button id="btn-levels-clear" class="pixel-btn blue">SELECT LEVEL</button>
+      <button id="btn-menu-clear" class="pixel-btn gray">MENU</button>
+    </div>
+  </div>
+
+  <!-- You win -->
+  <div id="win-screen" class="screen hidden">
+    <h2 class="screen-title title-gold">YOU WIN!</h2>
+    <p class="screen-sub">A true Super Skibidi Sigma! 🏆</p>
+    <p class="screen-sub">TOTAL SCORE&nbsp;&nbsp;<b class="score-xl" id="win-score">0</b></p>
+    <div class="menu-btns">
+      <button id="btn-again-win" class="pixel-btn green">↻ PLAY AGAIN</button>
+      <button id="btn-menu-win" class="pixel-btn gray">MENU</button>
+    </div>
+  </div>
+
+  <!-- World banner -->
+  <div id="banner" class="hidden"><span id="banner-text">WORLD 1-1</span></div>
+
+  <!-- Touch controls -->
+  <div id="touch" class="hidden">
+    <div class="t-left">
+      <button class="tbtn" id="t-left">◀</button>
+      <button class="tbtn" id="t-right">▶</button>
+    </div>
+    <button class="tbtn jump" id="t-jump">JUMP</button>
+  </div>
+</div>
+
+<!-- Single ES-module entry point: js/main.js imports every other module.
+     Requires serving over http(s) (e.g. `npx serve`, Python http.server, or GitHub Pages). -->
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
